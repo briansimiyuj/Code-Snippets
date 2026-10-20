@@ -336,6 +336,52 @@
 		"prefix": "rq",
 		"body": "const { $1 } = req.query",
 		"description": "Retreive From Request Query"
+	},
+
+	"Vitest Test Suite":{
+		"prefix": "vts",
+		"body":[
+			"import { describe, expect, it } from \"vitest\"",
+			"",
+			"describe(\"${1:description}\", () =>{",
+			"",
+			"    it(\"${2:should do something}\", () =>{",
+			"",
+			"        expect(${3:actual}).${4|toBe,toEqual,toContain,toHaveLength|}(${5:expected})",
+			"",
+			"    })",
+			"",
+			"})"
+		],
+		"description": "Vitest Test Suite"
+	},
+
+	"Vitest Async Test":{
+		"prefix": "vta",
+		"body":[
+			"it(\"${1:should do something}\", async() =>{",
+			"",
+			"    const ${2:result} = await ${3:promise}",
+			"",
+			"    expect(${2}).${4|toBe,toEqual,toContain|}(${5:expected})",
+			"",
+			"})"
+		],
+		"description": "Vitest Async Test"
+	},
+
+	"Vitest Mock Function":{
+		"prefix": "vtm",
+		"body":[
+			"import { vi } from \"vitest\"",
+			"",
+			"const ${1:mockFunction} = vi.fn(($2) =>{",
+			"",
+			"    $3",
+			"",
+			"})"
+		],
+		"description": "Vitest Mock Function"
 	}
 
 }

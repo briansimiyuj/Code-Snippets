@@ -130,6 +130,110 @@
 			"}, [$2])"
 		],
 		"description": "useEffect"
+	},
+
+	"Vitest Test Suite":{
+		"prefix": "vts",
+		"body":[
+			"import { describe, expect, it } from \"vitest\"",
+			"",
+			"describe(\"${1:description}\", () =>{",
+			"",
+			"    it(\"${2:should do something}\", () =>{",
+			"",
+			"        expect(${3:actual}).${4|toBe,toEqual,toContain,toHaveLength|}(${5:expected})",
+			"",
+			"    })",
+			"",
+			"})"
+		],
+		"description": "Vitest Test Suite"
+	},
+
+	"Vitest Async Test":{
+		"prefix": "vta",
+		"body":[
+			"it(\"${1:should do something}\", async() =>{",
+			"",
+			"    const ${2:result} = await ${3:promise}",
+			"",
+			"    expect(${2}).${4|toBe,toEqual,toContain|}(${5:expected})",
+			"",
+			"})"
+		],
+		"description": "Vitest Async Test"
+	},
+
+	"Vitest Mock Function":{
+		"prefix": "vtm",
+		"body":[
+			"import { vi } from \"vitest\"",
+			"",
+			"const ${1:mockFunction} = vi.fn(($2) =>{",
+			"",
+			"    $3",
+			"",
+			"})"
+		],
+		"description": "Vitest Mock Function"
+	},
+
+	"Vitest React Test":{
+		"prefix": "vtr",
+		"body":[
+			"import { describe, expect, it } from \"vitest\"",
+			"import { render, screen } from \"@testing-library/react\"",
+			"import ${1:Component} from \"${2:./Component}\"",
+			"",
+			"describe(\"${3:Component}\", () =>{",
+			"",
+			"    it(\"renders\", () =>{",
+			"",
+			"        render(<${1} />)",
+			"",
+			"        expect(screen.getByText(\"${4:text}\")).toBeTruthy()",
+			"",
+			"    })",
+			"",
+			"})"
+		],
+		"description": "Vitest React Test"
+	},
+
+	"Describe":{
+		"prefix": "d",
+		"body":[
+			"describe(\"${1:description}\", () =>{",
+			"",
+			"    $2",
+			"",
+			"})"
+		],
+		"description": "Describe"
+	},
+
+	"test":{
+		"prefix": "t",
+		"body":[
+			"test(\"${1:Should do something}\", =>{",
+			"",
+			"   $2",
+			"", 
+			"})"
+		],
+		"description": "Test"
+	},
+
+	"it":{
+		"prefix": "i",
+		"body":[
+			"it(\"${1:Should do something}\", () =>{",
+			"",
+			"    $2",
+			"",
+			"})"
+		],
+		"description": "It"
 	}
 
 }
